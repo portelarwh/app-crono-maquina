@@ -522,7 +522,7 @@ function renderMode(){const interval=els.analysisMode.value==='interval';els.def
 function renderStats(){
   const s=stats(),cyc=cycles(),last=cyc.at(-1),N=cyc.length,D='—';
   els.valSamples.textContent=N;
-  els.valHourlyCap.textContent=s.cap?s.cap.toFixed(1):D;
+  els.valHourlyCap.textContent=(N&&s.sec.some(v=>v>0))?s.cap.toFixed(1):D; // zero medido (intervalo sem peças) é resultado; só falta de observação vira —
   els.valLastCycle.textContent=last?fmtS((last.productiveMs||last.durationMs||0)/1000):D;
   els.valAvgCycle.textContent=N?fmtS(s.av):D;
   if(els.valMedian)els.valMedian.textContent=N?fmtS(s.med):D;
@@ -815,7 +815,8 @@ function exportToExcel(){
 function downloadBlob(content,name,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),100)}
 function showLibError(){vacAviso('Biblioteca de exportação não carregada. Verifique sua conexão com a internet e recarregue a página.')}
 async function shareWhatsApp(){if(typeof window.html2canvas!=='function'){showLibError();return}const restoreBtn=(()=>{const b=els.btnWhatsApp;if(!b)return()=>{};const t=b.textContent;b.disabled=true;b.textContent='⏳ Gerando...';return()=>{b.textContent=t;b.disabled=!(state.events.length>0)}})();const s=stats();const cycCount=cycles().length;const unitLabel=els.timeUnit.value==='3600'?'un/h':'un/min';const data=typeof window.getCronoMachineData==='function'?window.getCronoMachineData():null;const impact=data?.impact||{};const std=data?.standardTime||{};const ex=data?.extras||{};const f=(v,d=1)=>Number.isFinite(Number(v))?Number(v).toFixed(d):'—';const oee=data?.oee||state.oee||null;const oeeLine=oee&&Number.isFinite(Number(oee.oee))?`\nOEE: ${f(Number(oee.oee)*100,1)}% (D ${f(Number(oee.availability)*100,1)}% · P ${f(Number(oee.performance)*100,1)}% · Q ${f(Number(oee.quality)*100,1)}%)${Number.isFinite(Number(oee.mtbfMs))?` · MTBF ${fmtMtMs(Number(oee.mtbfMs))}`:''}${Number.isFinite(Number(oee.mttrMs))?` · MTTR ${fmtMtMs(Number(oee.mttrMs))}`:''}`:'';const text=`Resumo Executivo — Cronoanálise Máquina\n\nEquipamento: ${(els.equipName.value||'').trim()||'-'}\nLinha/Turno/Produto: ${ex.lineName||'-'} / ${ex.shiftName||'-'} / ${ex.productName||'-'}\nCiclos: ${cycCount}\nCiclo médio: ${fmtS(s.av)}\nCapacidade: ${s.cap.toFixed(1)} ${unitLabel}\nEstabilidade: ${s.stab.toFixed(1)}%\nGap: ${impact.target?`${f(impact.gap,1)} (${f(impact.gapPct,1)}%) ${unitLabel}`:'—'}\n${impact.target&&(impact.gap||0)>=0?`Ganho/h: ${f(impact.gainPerHour||0,0)} un/h\nGanho/turno: ${f(impact.gainPerShift||0,0)} un`:`Perda/h: ${impact.target?`${f(impact.lossPerHour||0,0)} un/h`:'—'}\nPerda/turno: ${impact.target?`${f(impact.lossPerShift||0,0)} un`:'—'}`}\nTempo padrão: ${std.standardSec?fmtS(std.standardSec):'—'}${oeeLine}${data?.energy?.configured&&Number.isFinite(data.energy.whPerPiece)?`\nEnergia: ${f(data.energy.whPerPiece,2)} Wh/peça · ${f(data.energy.kwhPerShift,1)} kWh/turno${data.energy.oee?` · perda OEE ${f(data.energy.oee.lossKwhPerShift,1)} kWh/turno`:''}`:''}`;renderPrint();try{const canvas=await html2canvas($('exportContainer'),{scale:2,backgroundColor:'#ffffff',onclone:function(doc){doc.documentElement.removeAttribute('data-theme');doc.body.classList.add('export-mode')}});const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const file=new File([blob],'crono.png',{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Crono Máquina',text})}else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='crono-maquina.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),100);window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank','noopener,noreferrer')}}catch(e){if(e.name!=='AbortError')console.error('Erro WhatsApp:',e)}finally{restoreBtn()}}
-function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({state:{running:state.running,startedAt:state.startedAt,totalElapsedMs:state.totalElapsedMs,mode:state.mode,currentCycle:state.currentCycle,activeDowntime:state.activeDowntime,events:state.events,chartType:state.chartType,oee:state.oee,oeeConfig:state.oeeConfig,sessionStartTs:state.sessionStartTs,sessionEndTs:state.sessionEndTs},form:{equipName:els.equipName.value,analystName:els.analystName.value,analysisMode:els.analysisMode.value,units:els.units.value,defaultLapQty:els.defaultLapQty.value,timeUnit:els.timeUnit.value,takt:els.takt.value,target:els.target.value,lapQtyMode:els.lapQtyMode.value}}))}catch(e){console.warn('[Crono] Falha ao salvar dados locais:',e)}}
+let persistBloqueado=false; // base ilegível sem cópia de segurança: não grava por cima até o usuário decidir
+function persist(){if(persistBloqueado)return;try{localStorage.setItem(STORAGE_KEY,JSON.stringify({state:{running:state.running,startedAt:state.startedAt,totalElapsedMs:state.totalElapsedMs,mode:state.mode,currentCycle:state.currentCycle,activeDowntime:state.activeDowntime,events:state.events,chartType:state.chartType,oee:state.oee,oeeConfig:state.oeeConfig,sessionStartTs:state.sessionStartTs,sessionEndTs:state.sessionEndTs},form:{equipName:els.equipName.value,analystName:els.analystName.value,analysisMode:els.analysisMode.value,units:els.units.value,defaultLapQty:els.defaultLapQty.value,timeUnit:els.timeUnit.value,takt:els.takt.value,target:els.target.value,lapQtyMode:els.lapQtyMode.value}}))}catch(e){console.warn('[Crono] Falha ao salvar dados locais:',e)}}
 function load(){
   let raw=null;
   try{
@@ -876,13 +877,14 @@ function preservarBaseIlegivel(raw,err){
   let copiada=false;
   try{localStorage.setItem(STORAGE_KEY+'.corrompida',raw);copiada=true}catch(e){}
   if(copiada){try{localStorage.removeItem(STORAGE_KEY)}catch(e){}}
+  else persistBloqueado=true;
   const box=document.createElement('div');
   box.setAttribute('role','alert');
   box.style.cssText='position:sticky;top:0;z-index:9999;background:#fff3cd;color:#5c3b00;border-bottom:2px solid #d98e04;padding:12px 16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
   const msg=document.createElement('span');
   msg.textContent=copiada
     ?'Os dados salvos neste aparelho não puderam ser lidos. Guardei uma cópia e o app abriu vazio. Baixe a cópia antes de continuar.'
-    :'Os dados salvos neste aparelho não puderam ser lidos e não foi possível guardar cópia. Baixe o arquivo antes de continuar.';
+    :'Os dados salvos neste aparelho não puderam ser lidos e não foi possível guardar cópia. Nada será gravado até você baixar o arquivo ou descartar os dados.';
   const baixar=document.createElement('button');
   baixar.type='button';baixar.textContent='Baixar cópia';
   baixar.style.cssText='min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;background:#8a5a00;color:#fff;border:0;border-radius:8px;opacity:1';
@@ -892,9 +894,11 @@ function preservarBaseIlegivel(raw,err){
     document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
   const fechar=document.createElement('button');
-  fechar.type='button';fechar.textContent='Fechar';
+  fechar.type='button';fechar.textContent=copiada?'Fechar':'Descartar dados';
   fechar.style.cssText='min-height:44px;padding:0 16px;cursor:pointer;background:#fff;color:#5c3b00;border:1px solid #8a5a00;border-radius:8px;opacity:1';
-  fechar.addEventListener('click',()=>box.remove());
+  fechar.addEventListener('click',()=>{persistBloqueado=false;box.remove()});
+  // Sem cópia guardada, o app não grava até o arquivo ser baixado ou o descarte ser pedido de forma explícita.
+  baixar.addEventListener('click',()=>{persistBloqueado=false});
   box.append(msg,baixar,fechar);
   document.body.insertBefore(box,document.body.firstChild);
 }
