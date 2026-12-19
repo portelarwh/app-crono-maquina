@@ -2091,3 +2091,6 @@ body.export-mode #splashScreen { display: none !important; }
 .history-cum { display: block; font-family: var(--font-mono); font-size: .72rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .history-cum::before { content: 'Σ '; opacity: .7; }
 .export-mode .history-cum { font-size: 7pt !important; }
+
+/* Estado vazio dos gráficos */
+.chart-empty{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 16px;color:var(--text-muted,#6b7280);font-size:14px;text-align:center}
