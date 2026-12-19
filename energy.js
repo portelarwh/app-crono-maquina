@@ -262,10 +262,10 @@
     st.id = 'operix-energy-style';
     st.textContent = ''
       + '.energy-config-grid{margin-top:8px}'
-      + '.energy-help{display:block;font-size:.66rem;color:var(--text-muted);margin-top:3px;min-height:0}'
+      + '.energy-help{display:block;font-size:.75rem;color:var(--text-muted);margin-top:3px;min-height:0}'
       + '.energy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}'
       + '.energy-grid div{background:var(--card-bg);border:1px solid var(--border);border-radius:7px;padding:8px 6px;text-align:center}'
-      + '.energy-grid span{display:block;font-size:.63rem;color:var(--text-muted);font-weight:700;text-transform:uppercase}'
+      + '.energy-grid span{display:block;font-size:.75rem;color:var(--text-muted);font-weight:700;text-transform:uppercase}'
       + '.energy-grid strong{display:block;font-size:.92rem;color:var(--text-main);margin-top:3px}'
       + '.energy-grid div.cardBad{background:rgba(255,93,108,.16);border-color:#ff5d6c}'
       + '.energy-grid div.cardBad strong{color:#df1f2d}'

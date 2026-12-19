@@ -1,3 +1,7 @@
+/* IBM Plex Sans local (licença OFL em assets/fonts): o app funciona sem internet */
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:300;font-display:swap;src:url('assets/fonts/ibm-plex-sans-latin-300-normal.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url('assets/fonts/ibm-plex-sans-latin-500-normal.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:700;font-display:swap;src:url('assets/fonts/ibm-plex-sans-latin-700-normal.woff2') format('woff2')}
         /* =========================================================
            SISTEMA DE TEMA — variáveis únicas, sem !important
            ========================================================= */
@@ -114,9 +118,9 @@
             font-family: var(--font-mono); color: var(--text-main);
         }
         .total-timer-wrap { text-align: center; margin-bottom: 2px; }
-        .total-timer-label { font-size: 0.65rem; color: var(--text-muted); font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; }
+        .total-timer-label { font-size: .75rem; color: var(--text-muted); font-weight: bold; text-transform: uppercase; letter-spacing: 0.04em; }
         .total-timer { font-size: 1.1rem; font-weight: bold; font-family: var(--font-mono); color: var(--text-muted); font-variant-numeric: tabular-nums; }
-        .session-times-display { font-size: .72rem; color: var(--text-muted); font-family: var(--font-mono); text-align: center; min-height: 1.2em; letter-spacing: .3px; margin-bottom: 8px; }
+        .session-times-display { font-size: .75rem; color: var(--text-muted); font-family: var(--font-mono); text-align: center; min-height: 1.2em; letter-spacing: .3px; margin-bottom: 8px; }
         
         .btn-row { display: flex; gap: 6px; margin-bottom: 10px;}
         button { border: none; border-radius: 6px; color: white; font-weight: bold; cursor: pointer; text-transform: uppercase; transition: 0.1s;}
@@ -135,13 +139,13 @@
             border: 1px solid var(--border); position: relative;
             transition: background-color 0.2s ease, border-color 0.2s ease;
         }
-        .result-title { font-size: 0.65rem; color: var(--text-muted); font-weight: bold; text-transform: uppercase; margin-bottom: 2px; display: block;}
+        .result-title { font-size: .75rem; color: var(--text-muted); font-weight: bold; text-transform: uppercase; margin-bottom: 2px; display: block;}
         
         .info-icon {
             background: color-mix(in srgb, var(--text-muted) 20%, transparent);
             color: var(--text-muted); border-radius: 50%;
             width: 18px; height: 18px; display: flex; align-items: center; justify-content: center;
-            font-size: 0.7rem; cursor: pointer; position: absolute; top: 4px; right: 4px;
+            font-size: .75rem; cursor: pointer; position: absolute; top: 4px; right: 4px;
             font-family: serif; font-style: italic; font-weight: bold;
         }
         
@@ -167,7 +171,7 @@
         .btn-delete-selected { background: #d9342b; color: #fff; border: none; border-radius: 8px; padding: 6px 12px; font-weight: 700; font-size: .85rem; cursor: pointer; }
         .btn-delete-selected:active { transform: scale(.97); }
         .history-id { width: 30px; font-weight: bold; color: var(--text-muted);}
-        .history-clock { font-size: .65rem; color: var(--text-muted); font-family: var(--font-mono); min-width: 52px; text-align: center; }
+        .history-clock { font-size: .75rem; color: var(--text-muted); font-family: var(--font-mono); min-width: 52px; text-align: center; }
         .history-time { flex: 1; text-align: center; font-weight: bold; font-family: var(--font-mono); font-size: 1rem; color: var(--text-main);}
         .btn-delete { background: transparent; color: var(--red); padding: 4px 12px; border: 1px solid var(--red); font-size: 0.75rem; border-radius: 6px; cursor: pointer;}
         .history-qty-input {
@@ -197,7 +201,7 @@ body.export-mode .chart-title{
         .chart-bar.under-takt { background-color: var(--green); }
         .chart-bar .bar-warning { position: absolute; top: -16px; left: 50%; transform: translateX(-50%); font-size: 0.85rem; line-height: 1; color: #ffb92e; text-shadow: 0 0 2px rgba(0,0,0,.6); pointer-events: none; }
         .chart-toggle { display: inline-flex; margin-left: 8px; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; vertical-align: middle; }
-        .chart-toggle-btn { padding: 3px 9px; font-size: 0.7rem; font-weight: 700; background: var(--card-bg); color: var(--text-muted); border: none; cursor: pointer; line-height: 1.2; text-transform: none; }
+        .chart-toggle-btn { padding: 3px 9px; font-size: .75rem; font-weight: 700; background: var(--card-bg); color: var(--text-muted); border: none; cursor: pointer; line-height: 1.2; text-transform: none; }
         .chart-toggle-btn.active { background: var(--blue); color: var(--text-on-accent); }
         .chart-toggle-btn + .chart-toggle-btn { border-left: 1px solid var(--border); }
         .chart-svg { display: block; }
@@ -206,8 +210,8 @@ body.export-mode .chart-title{
         .svg-point.under-takt { fill: var(--green); }
         .svg-takt-line { stroke: var(--yellow); stroke-width: 1.5; }
         .svg-avg-line { stroke: var(--accent-line, var(--text-muted)); stroke-width: 1; opacity: .8; }
-        .svg-warn { fill: #ffb92e; font-size: 11px; font-weight: 700; pointer-events: none; }
-        .chart-axis-label { position: absolute; right: 4px; font-size: 0.65rem; font-weight: 700; padding: 1px 4px; border-radius: 3px; pointer-events: none; }
+        .svg-warn { fill: #ffb92e; font-size: .75rem; font-weight: 700; pointer-events: none; }
+        .chart-axis-label { position: absolute; right: 4px; font-size: .75rem; font-weight: 700; padding: 1px 4px; border-radius: 3px; pointer-events: none; }
         .takt-axis-label { color: var(--yellow); background: rgba(0,0,0,.25); }
         .avg-axis-label { color: var(--accent-line, var(--text-muted)); background: rgba(0,0,0,.25); }
         html[data-theme="light"] .takt-axis-label, html[data-theme="light"] .avg-axis-label { background: rgba(255,255,255,.7); }
@@ -235,7 +239,7 @@ body.export-mode .chart-title{
             bottom: 3px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 0.5rem;
+            font-size: .75rem;
             font-weight: bold;
             color: rgba(255,255,255,0.9);
             pointer-events: none;
@@ -279,7 +283,7 @@ body.export-mode .chart-title{
             text-align: center;
         }
         .parada-card-cause {
-            font-size: 0.62rem;
+            font-size: .75rem;
             color: var(--text-muted);
             font-weight: 700;
             text-transform: uppercase;
@@ -297,7 +301,7 @@ body.export-mode .chart-title{
             color: var(--red);
         }
         .parada-card-pct {
-            font-size: 0.65rem;
+            font-size: .75rem;
             color: var(--text-muted);
             margin-top: 2px;
         }
@@ -305,7 +309,7 @@ body.export-mode .chart-title{
             display: flex;
             gap: 14px;
             justify-content: center;
-            font-size: 0.7rem;
+            font-size: .75rem;
             color: var(--text-muted);
             margin-bottom: 12px;
         }
@@ -323,17 +327,17 @@ body.export-mode .chart-title{
         .export-mode .evt-bar { flex: 1 !important; min-width: 3px !important; }
 
         .takt-line { position: absolute; left: 0; right: 0; height: 2px; background-color: var(--yellow); z-index: 10;}
-        .takt-label { position: absolute; right: 0; color: var(--yellow); font-size: 0.65rem; font-weight: bold; transform: translateY(-110%);}
+        .takt-label { position: absolute; right: 0; color: var(--yellow); font-size: .75rem; font-weight: bold; transform: translateY(-110%);}
 
         .avg-line { position: absolute; left: 0; right: 0; height: 1px; border-top: 2px dashed var(--accent-line); z-index: 9;}
-        .avg-label { position: absolute; left: 0; color: var(--accent-line); font-size: 0.65rem; font-weight: bold; transform: translateY(-120%);}
+        .avg-label { position: absolute; left: 0; color: var(--accent-line); font-size: .75rem; font-weight: bold; transform: translateY(-120%);}
 
         /* Histograma */
         .histogram-wrapper { height: 110px; display: flex; align-items: flex-end; gap: 2px; border-bottom: 2px solid var(--border); border-left: 2px solid var(--border); padding-top: 15px; margin-bottom: 25px;}
         .hist-col { flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative;}
         .hist-bar { width: 90%; background-color: var(--blue); border-top-left-radius: 3px; border-top-right-radius: 3px; transition: height 0.3s ease;}
-        .hist-label { font-size: 0.65rem; color: var(--text-main); margin-bottom: 2px; font-weight: bold;}
-        .hist-x-label { font-size: 0.5rem; color: var(--text-muted); position: absolute; bottom: -18px; white-space: nowrap;}
+        .hist-label { font-size: .75rem; color: var(--text-main); margin-bottom: 2px; font-weight: bold;}
+        .hist-x-label { font-size: .75rem; color: var(--text-muted); position: absolute; bottom: -18px; white-space: nowrap;}
 
         .btn-export { width: 100%; padding: 10px; background-color: var(--text-muted); color: var(--bg-color); margin-top: 10px; font-size: 0.9rem;}
         .btn-pdf { width: 100%; padding: 10px; background-color: var(--border); color: var(--text-main); margin-top: 10px; font-size: 0.9rem;}
@@ -398,7 +402,7 @@ body.export-mode .chart-title{
         /* Setup da medição — card recolhível (#configForm) */
         .setup-toggle-head { width: 100%; display: flex; align-items: center; gap: 8px; background: transparent; border: none; color: var(--text-main); cursor: pointer; padding: 0 0 10px; font: inherit; text-align: left; -webkit-tap-highlight-color: transparent; }
         .setup-toggle-title { font-size: .78rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; color: var(--text-muted); white-space: nowrap; }
-        .setup-toggle-summary { flex: 1; min-width: 0; font-size: .72rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; display: none; }
+        .setup-toggle-summary { flex: 1; min-width: 0; font-size: .75rem; color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; text-align: right; display: none; }
         .setup-toggle-chev { color: var(--text-muted); font-size: .85rem; flex: none; margin-left: auto; }
         .setup-toggle-summary + .setup-toggle-chev { margin-left: 0; }
         /* recolhido: esconde todos os filhos do card (config-grid e painéis injetados), menos o cabeçalho */
@@ -513,12 +517,12 @@ body.export-mode .chart-title{
         .oee-saved-card.oee-good { border-color: var(--green); }
         .oee-saved-card.oee-warn { border-color: var(--yellow); }
         .oee-saved-card.oee-bad  { border-color: var(--red); }
-        .oee-saved-main span { font-size: 0.6rem; color: var(--text-muted); display: block; text-transform: uppercase; font-weight: 700; }
+        .oee-saved-main span { font-size: .75rem; color: var(--text-muted); display: block; text-transform: uppercase; font-weight: 700; }
         .oee-saved-main strong { font-size: 1.4rem; color: var(--text-main); display: block; line-height: 1; }
         .oee-saved-card.oee-good .oee-saved-main strong { color: var(--green); }
         .oee-saved-card.oee-warn .oee-saved-main strong { color: var(--yellow); }
         .oee-saved-card.oee-bad  .oee-saved-main strong { color: var(--red); }
-        .oee-saved-sub { font-size: 0.7rem; color: var(--text-muted); line-height: 1.3; }
+        .oee-saved-sub { font-size: .75rem; color: var(--text-muted); line-height: 1.3; }
         .oee-saved-actions { display: flex; flex-direction: column; gap: 4px; }
         .oee-saved-actions button {
             padding: 4px 8px;
@@ -526,19 +530,19 @@ body.export-mode .chart-title{
             color: var(--text-muted);
             border: 1px solid var(--border);
             border-radius: 5px;
-            font-size: 0.65rem;
+            font-size: .75rem;
             font-weight: 700;
             cursor: pointer;
             text-transform: uppercase;
         }
         .oee-saved-actions .oee-saved-clear { color: var(--red); border-color: rgba(217,52,43,.3); }
         .oee-saved-gauges { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-        .oee-mini-bar { display: flex; align-items: center; gap: 5px; font-size: 0.62rem; min-width: 0; }
+        .oee-mini-bar { display: flex; align-items: center; gap: 5px; font-size: .75rem; min-width: 0; }
         .oee-mini-bar span { width: 10px; font-weight: 700; color: var(--text-muted); flex-shrink: 0; text-transform: uppercase; }
         .oee-mini-bar b { width: 34px; text-align: right; font-weight: 900; flex-shrink: 0; color: var(--text-main); }
         .oee-mini-track { flex: 1; height: 6px; background: var(--border); border-radius: 3px; overflow: hidden; min-width: 40px; }
         .oee-mini-track > div { height: 100%; border-radius: 3px; transition: width 0.4s ease; min-width: 2px; }
-        .oee-saved-mtbf { font-size: 0.58rem; color: var(--text-muted); line-height: 1.3; margin-top: 2px; }
+        .oee-saved-mtbf { font-size: .75rem; color: var(--text-muted); line-height: 1.3; margin-top: 2px; }
 
         /* Modal OEE */
         .oee-modal-content { max-width: 480px; max-height: 90vh; overflow-y: auto; padding: 16px; }
@@ -574,7 +578,7 @@ body.export-mode .chart-title{
             padding: 6px 4px;
             text-align: center;
         }
-        .oee-base-grid span { display: block; font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+        .oee-base-grid span { display: block; font-size: .75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
         .oee-base-grid strong { display: block; font-size: 0.85rem; color: var(--text-main); margin-top: 2px; }
         .oee-help-btn {
             width: 100%;
@@ -598,7 +602,7 @@ body.export-mode .chart-title{
         }
         .oee-edit-row .oee-label {
             display: block;
-            font-size: 0.72rem;
+            font-size: .75rem;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: none;
@@ -616,7 +620,7 @@ body.export-mode .chart-title{
         }
         .oee-help {
             display: block;
-            font-size: 0.65rem;
+            font-size: .75rem;
             color: var(--text-muted);
             margin-top: 4px;
             line-height: 1.4;
@@ -631,7 +635,7 @@ body.export-mode .chart-title{
             margin-bottom: 6px;
             text-transform: none;
         }
-        .oee-cause-title small { font-size: 0.65rem; color: var(--text-muted); font-weight: 400; }
+        .oee-cause-title small { font-size: .75rem; color: var(--text-muted); font-weight: 400; }
         .oee-cause-list { display: flex; flex-direction: column; gap: 4px; }
         .oee-cause-item {
             display: grid;
@@ -654,14 +658,14 @@ body.export-mode .chart-title{
             text-transform: none;
         }
         .oee-cause-info {
-            font-size: 0.7rem;
+            font-size: .75rem;
             color: var(--text-muted);
             text-align: right;
             font-style: normal;
             white-space: nowrap;
         }
         .oee-cause-empty {
-            font-size: 0.72rem;
+            font-size: .75rem;
             color: var(--text-muted);
             padding: 8px;
             text-align: center;
@@ -680,7 +684,7 @@ body.export-mode .chart-title{
             text-transform: none;
         }
         .oee-input-grid .oee-label {
-            font-size: 0.72rem;
+            font-size: .75rem;
             font-weight: 700;
             color: var(--text-muted);
             line-height: 1.3;
@@ -695,7 +699,7 @@ body.export-mode .chart-title{
             font-size: 0.95rem;
             text-align: center;
         }
-        .oee-input-grid .oee-help { font-size: 0.6rem; line-height: 1.3; margin-top: 3px; }
+        .oee-input-grid .oee-help { font-size: .75rem; line-height: 1.3; margin-top: 3px; }
         .oee-check {
             display: flex;
             align-items: flex-start;
@@ -722,7 +726,7 @@ body.export-mode .chart-title{
             padding: 8px 4px;
             text-align: center;
         }
-        .oee-result-grid span { display: block; font-size: 0.6rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+        .oee-result-grid span { display: block; font-size: .75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
         .oee-result-grid strong { display: block; color: var(--text-main); margin-top: 3px; }
         .oee-main-result { border-width: 2px !important; }
         .oee-main-result strong { font-size: 1.6rem; line-height: 1.1; }
@@ -733,7 +737,7 @@ body.export-mode .chart-title{
         .oee-main-result.oee-bad  { border-color: var(--red) !important; }
         .oee-main-result.oee-bad  strong { color: var(--red); }
         .oee-sub-result strong { font-size: 0.95rem; }
-        .oee-perf-note { display: none; font-size: 0.55rem; color: #ffb92e; margin-top: 2px; }
+        .oee-perf-note { display: none; font-size: .75rem; color: #ffb92e; margin-top: 2px; }
         .oee-aux-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
@@ -747,9 +751,9 @@ body.export-mode .chart-title{
             padding: 6px 4px;
             text-align: center;
         }
-        .oee-aux-grid span { display: block; font-size: 0.55rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
+        .oee-aux-grid span { display: block; font-size: .75rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; }
         .oee-aux-grid strong { display: block; font-size: 0.78rem; color: var(--text-main); margin-top: 2px; }
-        .oee-thresholds-note { font-size: 0.6rem; color: var(--text-muted); text-align: center; margin: 6px 0 0 0; font-style: italic; }
+        .oee-thresholds-note { font-size: .75rem; color: var(--text-muted); text-align: center; margin: 6px 0 0 0; font-style: italic; }
         .oee-diagnosis {
             background: rgba(0,123,255,.08);
             border-left: 3px solid var(--blue);
@@ -792,7 +796,7 @@ body.export-mode .chart-title{
             border: 1px solid var(--border);
             border-radius: 6px;
             text-align: center;
-            font-size: 0.7rem;
+            font-size: .75rem;
             font-weight: 700;
             color: var(--text-main);
         }
@@ -811,9 +815,9 @@ body.export-mode .chart-title{
             padding: 8px;
         }
         .guide-cards strong { font-size: 0.78rem; color: var(--blue); display: block; margin-bottom: 3px; }
-        .guide-cards span { font-size: 0.72rem; color: var(--text-muted); line-height: 1.4; }
+        .guide-cards span { font-size: .75rem; color: var(--text-muted); line-height: 1.4; }
         .guide-states { padding-left: 18px; }
-        .guide-note { font-size: 0.72rem; color: var(--text-muted); font-style: italic; margin-top: 6px; }
+        .guide-note { font-size: .75rem; color: var(--text-muted); font-style: italic; margin-top: 6px; }
         .guide-glossary { margin: 6px 0; }
         .guide-glossary > div {
             display: flex;
@@ -832,7 +836,7 @@ body.export-mode .chart-title{
             padding: 0;
             margin-left: 4px;
             cursor: pointer;
-            font-size: 0.72rem;
+            font-size: .75rem;
             font-weight: 700;
             text-decoration: underline;
         }
@@ -840,7 +844,7 @@ body.export-mode .chart-title{
         /* Guide: subtítulos nos steps do fluxo */
         .guide-flow span em {
             display: block;
-            font-size: 0.58rem;
+            font-size: .75rem;
             font-weight: 400;
             font-style: normal;
             opacity: 0.7;
@@ -860,7 +864,7 @@ body.export-mode .chart-title{
         .guide-tip {
             display: block;
             margin-top: 6px;
-            font-size: 0.69rem;
+            font-size: .75rem;
             color: var(--green);
             border-left: 2px solid var(--green);
             padding-left: 6px;
@@ -869,7 +873,7 @@ body.export-mode .chart-title{
 
         /* Guide: label de categoria */
         .guide-label {
-            font-size: 0.66rem;
+            font-size: .75rem;
             color: var(--text-muted);
             font-weight: 700;
             text-transform: uppercase;
@@ -891,14 +895,14 @@ body.export-mode .chart-title{
             border: 1px solid var(--border);
             border-radius: 8px;
             padding: 5px 9px;
-            font-size: 0.72rem;
+            font-size: .75rem;
             font-weight: 700;
             color: var(--text-main);
         }
         .guide-chip em {
             font-style: normal;
             font-weight: 400;
-            font-size: 0.62rem;
+            font-size: .75rem;
             color: var(--text-muted);
             margin-top: 1px;
         }
@@ -919,12 +923,12 @@ body.export-mode .chart-title{
         .guide-stat-item b {
             display: block;
             color: var(--blue);
-            font-size: 0.74rem;
+            font-size: .75rem;
             margin-bottom: 2px;
         }
         .guide-stat-item span {
             display: block;
-            font-size: 0.71rem;
+            font-size: .75rem;
             color: var(--text-main);
             line-height: 1.4;
         }
@@ -953,7 +957,7 @@ body.export-mode .chart-title{
         .guide-practices li span {
             display: block;
             color: var(--text-muted);
-            font-size: 0.71rem;
+            font-size: .75rem;
             line-height: 1.4;
         }
 
@@ -1188,7 +1192,7 @@ body.export-mode .chart-title{
     text-overflow: ellipsis;
 }
 .app-version {
-    font-size: 11px;
+    font-size: .75rem;
     font-weight: 600;
     color: var(--text-muted);
     background: transparent;
@@ -1229,7 +1233,7 @@ body.export-mode { padding-top: 8px !important; }
 .info-inline { position: static !important; top: auto !important; right: auto !important; margin-left: 6px; display: inline-flex; vertical-align: middle; transform: translateY(-1px); }
 .label-with-info { display: inline-flex; align-items: center; gap: 6px; }
 
-.sample-label { position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); font-size: 0.55rem; font-weight: bold; color: #fff; opacity: 0.9; display: none; pointer-events: none; }
+.sample-label { position: absolute; bottom: -14px; left: 50%; transform: translateX(-50%); font-size: .75rem; font-weight: bold; color: #fff; opacity: 0.9; display: none; pointer-events: none; }
 body.export-mode .sample-label { display: block; color: #000; font-size: 7pt; opacity: 0.95; }
 
 /* Indicadores do Histograma (Média e Takt) */
@@ -1237,10 +1241,10 @@ body.export-mode .sample-label { display: block; color: #000; font-size: 7pt; op
 .hist-vline { position: absolute; top: 10px; bottom: 18px; width: 0; pointer-events: none; z-index: 20; }
 .hist-vline.mean { border-left: 2px dashed var(--accent-line); }
 .hist-vline.takt { border-left: 1px solid var(--yellow); }
-.hist-vlabel { position: absolute; top: 0; font-size: 0.6rem; font-weight: bold; white-space: nowrap; pointer-events: none; z-index: 21; transform: translate(-50%, -110%); }
+.hist-vlabel { position: absolute; top: 0; font-size: .75rem; font-weight: bold; white-space: nowrap; pointer-events: none; z-index: 21; transform: translate(-50%, -110%); }
 .hist-vlabel.mean { color: var(--accent-line); }
 .hist-vlabel.takt { color: var(--yellow); }
-.hist-takt-summary { position: absolute; top: 2px; right: 4px; font-size: 0.65rem; font-weight: bold; color: var(--text-muted); background: color-mix(in srgb, var(--bg-color) 60%, transparent); padding: 2px 6px; border-radius: 6px; }
+.hist-takt-summary { position: absolute; top: 2px; right: 4px; font-size: .75rem; font-weight: bold; color: var(--text-muted); background: color-mix(in srgb, var(--bg-color) 60%, transparent); padding: 2px 6px; border-radius: 6px; }
 body.export-mode .hist-takt-summary { color: #333; background: rgba(255,255,255,0.7); }
 body.export-mode .hist-vline.mean { border-left: 2px dashed #000 !important; }
 body.export-mode .hist-vlabel.mean { color: #000 !important; }
@@ -1456,7 +1460,7 @@ body.export-mode .hist-label{
     .results-grid { grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .results-grid .full-width { grid-column: 1 / -1; }
     .result-value { font-size: 1.55rem; }
-    .result-title { font-size: 0.62rem; }
+    .result-title { font-size: .75rem; }
     .result-box { padding: 12px 10px; }
 
     /* --- Botões de controle --- */
@@ -1786,7 +1790,7 @@ body.export-mode .hist-label{
 
 /* contador de flashes  0/3 */
 .sensor-count-wrap {
-    font-size: 0.72rem;
+    font-size: .75rem;
     font-weight: 700;
     font-family: var(--font-mono);
     color: var(--text-muted);
@@ -1808,7 +1812,7 @@ body.export-mode .hist-label{
     background: var(--input-bg);
 }
 .sensor-fpl-label {
-    font-size: 0.6rem;
+    font-size: .75rem;
     color: var(--text-muted);
     font-weight: 700;
     text-transform: uppercase;
@@ -1936,7 +1940,7 @@ body.export-mode .hist-label{
     border: 1px solid var(--border);
     background: var(--input-bg);
     color: var(--text-muted);
-    font-size: 0.62rem;
+    font-size: .75rem;
     font-weight: 700;
     cursor: pointer;
     white-space: nowrap;
@@ -1949,7 +1953,7 @@ body.export-mode .hist-label{
 
 /* label piscante exibido quando o sensor está armado aguardando 1º evento */
 .sensor-armed-label {
-    font-size: 0.62rem;
+    font-size: .75rem;
     font-weight: 700;
     color: var(--yellow);
     white-space: nowrap;
@@ -2074,23 +2078,47 @@ body.export-mode #splashScreen { display: none !important; }
 .history-time { white-space: nowrap; }
 
 /* v5.3.1 — Energia × OEE (modal + cartão salvo) */
-.oee-energy-empty { font-size: .72rem; color: var(--text-muted); text-align: center; padding: 6px; }
-.oee-energy-row { display: grid; grid-template-columns: 92px 1fr auto; gap: 2px 8px; align-items: center; font-size: .72rem; margin: 6px 0; color: var(--text-main); }
-.oee-energy-row small { grid-column: 2 / -1; font-size: .6rem; color: var(--text-muted); }
+.oee-energy-empty { font-size: .75rem; color: var(--text-muted); text-align: center; padding: 6px; }
+.oee-energy-row { display: grid; grid-template-columns: 92px 1fr auto; gap: 2px 8px; align-items: center; font-size: .75rem; margin: 6px 0; color: var(--text-main); }
+.oee-energy-row small { grid-column: 2 / -1; font-size: .75rem; color: var(--text-muted); }
 .oee-energy-row.top span, .oee-energy-row.top b { color: #ff5d6c; }
 .oee-energy-track { height: 8px; background: rgba(127,127,127,.18); border-radius: 8px; overflow: hidden; }
 .oee-energy-track > div { height: 100%; background: #ffb92e; }
 .oee-energy-row.top .oee-energy-track > div { background: #ff5d6c; }
-.oee-energy-foot { font-size: .68rem; color: var(--text-main); border-top: 1px solid var(--border); padding-top: 6px; margin-top: 4px; line-height: 1.4; }
+.oee-energy-foot { font-size: .75rem; color: var(--text-main); border-top: 1px solid var(--border); padding-top: 6px; margin-top: 4px; line-height: 1.4; }
 .oee-aux-grid > div.oee-good strong { color: var(--green); }
 .oee-aux-grid > div.oee-warn strong { color: var(--yellow); }
 .oee-aux-grid > div.oee-bad strong { color: var(--red); }
 .oee-saved-energy { color: var(--yellow); }
 
 /* v5.5.0 — leitura contínua no histórico (acumulado do cronômetro, estilo cronoanálise contínua) */
-.history-cum { display: block; font-family: var(--font-mono); font-size: .72rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.history-cum { display: block; font-family: var(--font-mono); font-size: .75rem; font-weight: 500; color: var(--text-muted); white-space: nowrap; line-height: 1.15; font-variant-numeric: tabular-nums; }
 .history-cum::before { content: 'Σ '; opacity: .7; }
 .export-mode .history-cum { font-size: 7pt !important; }
 
 /* Estado vazio dos gráficos */
 .chart-empty{display:flex;align-items:center;justify-content:center;width:100%;min-height:64px;padding:12px 16px;color:var(--text-muted,#6b7280);font-size:14px;text-align:center}
+
+/* =========================================================
+   Alvos de toque (v5.5.2) — operador de luva no chão de fábrica
+   Principais (iniciar/pausar/zerar/desfazer): 56 px. Demais: 44 px.
+   Ícones pequenos mantêm o desenho e ganham área de toque invisível.
+   ========================================================= */
+:root { --alvo: 56px; --alvo-min: 44px; }
+.btn-start, .btn-stop, .btn-reset, .btn-undo-lap { min-height: var(--alvo); }
+.theme-toggle-btn { width: var(--alvo-min); height: var(--alvo-min); }
+.setup-toggle-head { min-height: var(--alvo-min); }
+.btn-clear-laps, .btn-delete-short { width: var(--alvo-min); height: var(--alvo-min); }
+.oee-cause-item { min-height: var(--alvo-min); }
+.oee-cause-item input[type="checkbox"], .oee-check input { width: 24px; height: 24px; }
+.oee-check { align-items: center; min-height: var(--alvo-min); }
+.app-version { position: relative; }
+.info-icon::after { content: ''; position: absolute; inset: -14px; }
+.btn-toggle-causes::after { content: ''; position: absolute; inset: -14px 0 0 0; }
+.app-version::after { content: ''; position: absolute; inset: -8px -6px; }
+.info-icon.info-inline { position: relative !important; }
+button:where(:not(.info-icon, .app-version, .btn-toggle-causes)) { min-height: var(--alvo-min); }
+.btn-delete { min-width: var(--alvo-min); }
+:where(select, input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=hidden])) { min-height: var(--alvo-min); }
+.info-icon { --info-font: .75rem; }
+.result-box .result-title { padding-inline: 12px; }

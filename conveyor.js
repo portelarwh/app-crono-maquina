@@ -86,7 +86,7 @@
   function startStop(){
     var btn = $('cvStartStop');
     if(!run.t0){
-      if(!Number.isFinite(st.setpoint)){ alert('Informe o ajuste atual do acionamento (' + st.unit + ') antes de medir.'); return; }
+      if(!Number.isFinite(st.setpoint)){ vacAviso('Informe o ajuste atual do acionamento (' + st.unit + ') antes de medir.'); return; }
       run.t0 = performance.now(); btn.textContent = '⏹ Marca chegou ao fim'; btn.classList.add('cv-running');
       tickTimer();
     } else {
@@ -96,15 +96,15 @@
     }
   }
   function addPoint(sec){
-    if(!(sec > 0.05)){ alert('Tempo muito curto — repita a medição.'); return; }
+    if(!(sec > 0.05)){ vacAviso('Tempo muito curto — repita a medição.'); return; }
     st.points.push({ sp: st.setpoint, sec: sec, dist: st.distance, ts: Date.now() });
     st.points = st.points.slice(-60); save(); render();
   }
   function useAvgCycle(){
     var d = typeof window.getCronoMachineData === 'function' ? window.getCronoMachineData() : null;
     var av = d && d.stats ? Number(d.stats.av) : NaN;
-    if(!(av > 0)){ alert('Sem ciclo médio no estudo atual. Meça a passagem da marca com o cronômetro principal (ou o sensor de câmera) e tente de novo.'); return; }
-    if(!Number.isFinite(st.setpoint)){ alert('Informe o ajuste atual do acionamento (' + st.unit + ').'); return; }
+    if(!(av > 0)){ vacAviso('Sem ciclo médio no estudo atual. Meça a passagem da marca com o cronômetro principal (ou o sensor de câmera) e tente de novo.'); return; }
+    if(!Number.isFinite(st.setpoint)){ vacAviso('Informe o ajuste atual do acionamento (' + st.unit + ').'); return; }
     if(!confirm('Registrar o ciclo médio (' + tfmt(av) + ') como tempo para percorrer ' + fc(st.distance, 2) + ' m no ajuste ' + fc(st.setpoint, 1) + ' ' + st.unit + '?')) return;
     addPoint(av);
   }
@@ -211,25 +211,25 @@
     s.textContent = ''
       + '.cv-summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:6px;flex-wrap:wrap}.cv-summary::-webkit-details-marker{display:none}'
       + '.cv-summary::before{content:"\\25B8";color:var(--text-muted)}.cv-details[open] .cv-summary::before{content:"\\25BE"}'
-      + '.cv-tag{font-size:.7rem;color:var(--blue);font-weight:700;text-transform:none;letter-spacing:0}'
-      + '.cv-help{font-size:.74rem;color:var(--text-muted);margin:4px 0 8px;line-height:1.35}'
+      + '.cv-tag{font-size:.75rem;color:var(--blue);font-weight:700;text-transform:none;letter-spacing:0}'
+      + '.cv-help{font-size:.75rem;color:var(--text-muted);margin:4px 0 8px;line-height:1.35}'
       + '.cv-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}@media(min-width:768px){.cv-grid{grid-template-columns:repeat(4,1fr)}}'
       + '.cv-timer-row{display:grid;grid-template-columns:1fr;gap:6px;margin:10px 0 6px}@media(min-width:560px){.cv-timer-row{grid-template-columns:1fr 1.3fr 1fr;align-items:center}}'
       + '.cv-timer{font-family:var(--font-mono);font-size:1.6rem;font-weight:800;text-align:center;color:var(--text-main);font-variant-numeric:tabular-nums}'
       + '.cv-btn{padding:12px 8px;border-radius:8px;border:1px solid var(--border);background:var(--surface);color:var(--text-main);font-weight:700;font-size:.82rem;cursor:pointer}'
       + '.cv-btn-main{background:var(--green);border-color:var(--green);color:#fff}.cv-btn-main.cv-running{background:var(--red);border-color:var(--red)}'
-      + '.cv-btn-ghost{background:transparent;color:var(--text-muted);font-weight:500;padding:6px 8px;margin-top:6px;font-size:.72rem}'
-      + '.cv-warn div{font-size:.7rem;color:var(--text-main);background:rgba(255,193,7,.12);border-left:3px solid var(--yellow);border-radius:6px;padding:6px 8px;margin:4px 0;line-height:1.35}'
+      + '.cv-btn-ghost{background:transparent;color:var(--text-muted);font-weight:500;padding:6px 8px;margin-top:6px;font-size:.75rem}'
+      + '.cv-warn div{font-size:.75rem;color:var(--text-main);background:rgba(255,193,7,.12);border-left:3px solid var(--yellow);border-radius:6px;padding:6px 8px;margin:4px 0;line-height:1.35}'
       + '.cv-cards{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin:8px 0}@media(min-width:560px){.cv-cards{grid-template-columns:repeat(4,1fr)}}'
       + '.cv-cards div{background:var(--card-bg);border:1px solid var(--border);border-radius:7px;padding:7px 6px;text-align:center;min-width:0}'
-      + '.cv-cards span{display:block;font-size:.6rem;color:var(--text-muted);font-weight:700;text-transform:uppercase}'
+      + '.cv-cards span{display:block;font-size:.75rem;color:var(--text-muted);font-weight:700;text-transform:uppercase}'
       + '.cv-cards strong{display:block;font-size:.86rem;color:var(--text-main);margin-top:3px;overflow-wrap:anywhere}'
       + '.cv-cards .cv-good strong{color:var(--green)}.cv-cards .cv-bad strong{color:var(--red)}.cv-cards .cv-key{border-color:var(--blue)}.cv-cards .cv-key strong{color:var(--blue)}'
       + '.cv-chart{width:100%;max-width:480px;height:auto;display:block;margin:4px auto}'
       + '.cv-axis{stroke:var(--border);stroke-width:1}.cv-fit{stroke:var(--blue);stroke-width:2;stroke-dasharray:5 3}.cv-dot{fill:var(--yellow);stroke:var(--text-main);stroke-width:.6}'
       + '.cv-lbl{font-size:8px;fill:var(--text-muted)}'
-      + '.cv-table{width:100%;border-collapse:collapse;font-size:.74rem;margin-top:6px;color:var(--text-main)}'
-      + '.cv-table th,.cv-table td{padding:5px 4px;border-bottom:1px solid var(--border);text-align:center}.cv-table th{font-size:.62rem;color:var(--text-muted);text-transform:uppercase}'
+      + '.cv-table{width:100%;border-collapse:collapse;font-size:.75rem;margin-top:6px;color:var(--text-main)}'
+      + '.cv-table th,.cv-table td{padding:5px 4px;border-bottom:1px solid var(--border);text-align:center}.cv-table th{font-size:.75rem;color:var(--text-muted);text-transform:uppercase}'
       + '.cv-del{background:transparent;border:none;color:var(--red);font-size:1rem;cursor:pointer;padding:0 6px}'
       + '.cv-conv{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:end;margin-top:10px;border-top:1px solid var(--border);padding-top:8px}'
       + '.cv-conv-out{font-weight:800;color:var(--blue);font-size:.9rem;padding-bottom:8px}';

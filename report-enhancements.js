@@ -16,7 +16,7 @@
   function data(){
     if (typeof window.getCronoMachineData === 'function') return window.getCronoMachineData();
     return {
-      version: window.APP_VERSION || 'v5.5.1',
+      version: window.APP_VERSION || 'v5.5.2',
       form: {equipName:'—',analystName:'—',analysisModeLabel:'—',units:1,timeUnitLabel:fallbackUnit(),takt:0,target:0},
       stats: {}, laps: [], extras: {}, impact: {}, standardTime: {}, pareto: [], comparison: {}, analysis: {}
     };
@@ -387,7 +387,7 @@
       addCanvasPage(pdf,canvas);
       sb.iframe.remove();
       pdf.save('comparativo_'+slug(compData.a.name||'A')+'_'+slug(compData.b.name||'B')+'_'+stamp()+'.pdf');
-    }catch(e){ console.error(e); alert(e.message||'Erro ao gerar PDF comparativo.'); }
+    }catch(e){ console.error(e); vacAviso(e.message||'Erro ao gerar PDF comparativo.'); }
     finally{ r(); }
   }
   window.generateComparisonPDF = exportComparisonPDF;
@@ -487,7 +487,7 @@
     try{
       var blob = await buildPNGBlob();
       dl(blob,fileName('.png'));
-    }catch(e){ console.error(e); alert(e.message || 'Erro ao gerar PNG.'); }
+    }catch(e){ console.error(e); vacAviso(e.message || 'Erro ao gerar PNG.'); }
     finally{ r(); }
   }
 
@@ -512,7 +512,7 @@
 
       sb.iframe.remove();
       pdf.save(fileName('.pdf'));
-    }catch(e){ console.error(e); alert(e.message || 'Erro ao gerar PDF.'); }
+    }catch(e){ console.error(e); vacAviso(e.message || 'Erro ao gerar PDF.'); }
     finally{ r(); }
   }
 
@@ -646,7 +646,7 @@
       pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,imgW,imgH,undefined,'FAST');
       sb.iframe.remove();
       pdf.save(fileName('-extrato.pdf'));
-    }catch(e){ console.error(e); alert(e.message||'Erro ao gerar PDF Extrato.'); }
+    }catch(e){ console.error(e); vacAviso(e.message||'Erro ao gerar PDF Extrato.'); }
     finally{ r(); }
   }
   window.exportExtractPDF = exportExtractPDF;
