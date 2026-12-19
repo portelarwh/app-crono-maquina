@@ -148,7 +148,7 @@ function getAction(stats, impact){
     var originalText = btn ? btn.textContent : '';
 
     if(typeof window.buildCronoMachinePNGBlob !== 'function'){
-      alert('Função de geração do PNG não carregada. Recarregue a página e tente novamente.');
+      vacAviso('Função de geração do PNG não carregada. Recarregue a página e tente novamente.');
       return;
     }
 
@@ -178,7 +178,7 @@ function getAction(stats, impact){
     }catch(e){
       if(e && e.name === 'AbortError') return;
       console.error('Erro WhatsApp:', e);
-      alert((e && e.message) || 'Erro ao gerar compartilhamento para WhatsApp.');
+      vacAviso((e && e.message) || 'Erro ao gerar compartilhamento para WhatsApp.');
     }finally{
       if(btn){
         var data = typeof window.getCronoMachineData === 'function' ? window.getCronoMachineData() : {};

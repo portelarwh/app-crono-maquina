@@ -3,7 +3,7 @@
 /* ⚠ VERSÃO: fonte única em app-version.js (APP_VERSION / APP_RELEASE_DATE).
    A cada publicação rode ./bump-version.sh X.Y.Z — ele atualiza app-version.js,
    version.json, o CACHE_NAME do sw.js e as queries ?v= do index.html. */
-var APP_VERSION = window.APP_VERSION || 'v5.5.1';
+var APP_VERSION = window.APP_VERSION || 'v5.5.2';
 
 var LAST_CHECK_KEY = 'tc_ultima_verificacao';
 
@@ -23,11 +23,11 @@ function setSplashStatus(text, sub){
     var bar = sp.querySelector('.splash-progress');
     status = document.createElement('div');
     status.className = 'splash-status';
-    status.style.cssText = 'margin-top:14px;font-family:IBM Plex Sans,sans-serif;font-size:11px;color:rgba(255,255,255,.6);text-align:center;letter-spacing:.4px;min-height:28px;line-height:1.4';
+    status.style.cssText = 'margin-top:14px;font-family:IBM Plex Sans,sans-serif;font-size:.75rem;color:rgba(255,255,255,.6);text-align:center;letter-spacing:.4px;min-height:28px;line-height:1.4';
     if(bar && bar.parentNode) bar.parentNode.insertBefore(status, bar.nextSibling);
     else sp.appendChild(status);
   }
-  status.innerHTML = (text||'') + (sub ? '<br><span style="font-size:9.5px;opacity:.7">'+sub+'</span>' : '');
+  status.innerHTML = (text||'') + (sub ? '<br><span style="font-size:.75rem;opacity:.7">'+sub+'</span>' : '');
 }
 
 function toast(msg){

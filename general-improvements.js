@@ -74,11 +74,11 @@
       .extra-config-grid .full-width{grid-column:span 2}
       @media(min-width:768px){.extra-config-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr) minmax(0,.6fr)}.extra-config-grid .full-width{grid-column:span 4}}
       .operix-mini-panel{background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:10px 8px;margin-top:8px;color:var(--text-main)}
-      .operix-panel-title{font-size:.68rem;color:var(--text-muted);font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:7px;text-align:center}
+      .operix-panel-title{font-size:.75rem;color:var(--text-muted);font-weight:800;text-transform:uppercase;letter-spacing:.03em;margin-bottom:7px;text-align:center}
       .impact-grid,.advanced-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
       .advanced-grid{grid-template-columns:1fr 1fr}
       .impact-grid div,.advanced-grid section{background:var(--card-bg);border:1px solid var(--border);border-radius:7px;padding:8px 6px;text-align:center}
-      .impact-grid span,.mini-result span{display:block;font-size:.63rem;color:var(--text-muted);font-weight:700;text-transform:uppercase}
+      .impact-grid span,.mini-result span{display:block;font-size:.75rem;color:var(--text-muted);font-weight:700;text-transform:uppercase}
       .impact-grid strong,.mini-result strong{display:block;font-size:.92rem;color:var(--text-main);margin-top:3px}
       .impact-grid div{transition:background .2s,border-color .2s}
       .impact-grid div.cardGood{background:rgba(91,212,127,.16);border-color:#5bd47f}
@@ -88,8 +88,8 @@
       .btn-undo-lap{flex:1;padding:12px 2px;background:#6c757d;font-size:.82rem}
       .lap-cause-wrap{display:inline-flex;align-items:center;gap:3px;margin-left:4px}
       .lap-cause-warn{display:none;align-items:center}
-      .lap-cause-select-row{width:70px;font-size:.72rem;padding:4px;border-radius:6px;background:var(--card-bg);color:var(--text-main);border:1px solid var(--border)}
-      .pareto-line{display:grid;grid-template-columns:92px 1fr 54px;gap:6px;align-items:center;font-size:.73rem;margin:4px 0;cursor:pointer;padding:2px 4px;border-radius:6px;transition:background .15s}
+      .lap-cause-select-row{width:70px;font-size:.75rem;padding:4px;border-radius:6px;background:var(--card-bg);color:var(--text-main);border:1px solid var(--border)}
+      .pareto-line{display:grid;grid-template-columns:92px 1fr 54px;gap:6px;align-items:center;font-size:.75rem;margin:4px 0;cursor:pointer;padding:2px 4px;border-radius:6px;transition:background .15s}
       .pareto-line:hover{background:rgba(8,121,233,.08)}
       .pareto-track{height:9px;background:rgba(127,127,127,.18);border-radius:12px;overflow:hidden}.pareto-bar{height:100%;background:var(--blue)}
       .study-actions,.load-row,.compare-row{display:grid;grid-template-columns:1fr auto;gap:6px;margin:6px 0}
@@ -206,7 +206,7 @@
       return { index: Number(lap.index) || index + 1, id: lap.id || `lap_${index + 1}`, type: lap.type === 'downtime' ? 'downtime' : 'cycle', durationMs: Number(lap.durationMs) || 0, durationSec: Number(lap.durationSec) || (Number(lap.durationMs) || 0) / 1000, productiveMs: Number.isFinite(Number(lap.productiveMs)) ? Number(lap.productiveMs) : null, productiveSec: Number.isFinite(Number(lap.productiveSec)) ? Number(lap.productiveSec) : (Number.isFinite(Number(lap.productiveMs)) ? Number(lap.productiveMs) / 1000 : null), cumMs: Number.isFinite(Number(lap.cumMs)) && lap.cumMs !== null ? Number(lap.cumMs) : null, cumSec: Number.isFinite(Number(lap.cumMs)) && lap.cumMs !== null ? Number(lap.cumMs) / 1000 : null, qty: Number.isFinite(Number(lap.qty)) ? Number(lap.qty) : null, rawQty: lap.rawQty ?? lap.qty ?? null, obs: lap.obs || '', cause, startedAt: lap.startedAt || null, endedAt: lap.endedAt || null };
     }) : [];
     return {
-      version: base.version || window.APP_VERSION || 'v5.5.1', running: !!base.running, totalElapsedMs: Number(base.totalElapsedMs) || 0,
+      version: base.version || window.APP_VERSION || 'v5.5.2', running: !!base.running, totalElapsedMs: Number(base.totalElapsedMs) || 0,
       sessionStartTs: base.sessionStartTs || null, sessionEndTs: base.sessionEndTs || null,
       form: { equipName: form.equipName || '', analystName: form.analystName || '', analysisMode: form.analysisMode || 'cycle', analysisModeLabel: form.analysisModeLabel || (form.analysisMode === 'interval' ? 'Produção por intervalo' : 'Tempo por ciclo'), units: parseNumber(form.units, 1), defaultLapQty: parseNumber(form.defaultLapQty, 0), timeUnit: String(form.timeUnit || '3600'), timeUnitLabel: form.timeUnitLabel || (String(form.timeUnit || '3600') === '60' ? 'un/min' : 'un/h'), takt: parseNumber(form.takt, 0), target: parseNumber(form.target, 0), lapQtyMode: form.lapQtyMode || 'durante' },
       stats: { sec: Array.isArray(stats.sec) ? stats.sec.map(Number).filter(Number.isFinite) : laps.map(lap => lap.durationSec).filter(Number.isFinite), t: parseNumber(stats.t, laps.reduce((sum, lap) => sum + lap.durationSec, 0)), q: parseNumber(stats.q, laps.reduce((sum, lap) => sum + (Number(lap.qty) || 0), 0)), cap: parseNumber(stats.cap, 0), av: parseNumber(stats.av, 0), dev: parseNumber(stats.dev, 0), min: parseNumber(stats.min, 0), max: parseNumber(stats.max, 0), stab: parseNumber(stats.stab, 100), eff: stats.eff === null || stats.eff === undefined ? null : parseNumber(stats.eff, 0) },
@@ -319,7 +319,7 @@
     });
   }
   function undoLastLap(){ const buttons = Array.from(document.querySelectorAll('#historyListScreen [data-action="deleteEvent"]')); const last = buttons[buttons.length - 1]; if(last) last.click(); }
-  function saveStudy(){ const data = getData(); if(!data || !data.laps.length){ alert('Registre ao menos uma amostra antes de salvar o estudo.'); return; } const name = $('studyName')?.value || `${data.form.equipName || 'Estudo'} - ${nowLabel()}`; const study = { id: `study_${Date.now()}`, name, savedAt: nowLabel(), data }; const list = getStudies(); list.unshift(study); setStudies(list.slice(0,30)); if($('studyName')) $('studyName').value = ''; renderStudyOptions(); alert('Estudo salvo com sucesso.'); }
+  function saveStudy(){ const data = getData(); if(!data || !data.laps.length){ vacAviso('Registre ao menos uma amostra antes de salvar o estudo.'); return; } const name = $('studyName')?.value || `${data.form.equipName || 'Estudo'} - ${nowLabel()}`; const study = { id: `study_${Date.now()}`, name, savedAt: nowLabel(), data }; const list = getStudies(); list.unshift(study); setStudies(list.slice(0,30)); if($('studyName')) $('studyName').value = ''; renderStudyOptions(); vacAviso('Estudo salvo com sucesso.'); }
   function findStudy(id){ return getStudies().find(study => study.id === id); }
 
   const PRESET_FORM_FIELDS = ['equipName','analystName','analysisMode','units','defaultLapQty','timeUnit','takt','target','lapQtyMode','lineName','shiftName','productName','shiftHours','tolerancePct','timeDisplayUnit','energyPowerRun','energyPowerIdle','energyPowerUnit','energyTariff'];
@@ -336,7 +336,7 @@
     const typed = $('presetName')?.value.trim();
     const isAuto = !typed;
     let name = typed || $('equipName')?.value.trim() || '';
-    if(!name){ alert('Informe um nome para o preset ou preencha o nome do equipamento na configuração.'); return; }
+    if(!name){ vacAviso('Informe um nome para o preset ou preencha o nome do equipamento na configuração.'); return; }
     const pdata = collectPresetData();
     const list = getPresets();
     if(isAuto){
@@ -348,19 +348,19 @@
         if(!confirm(`Substituir o preset "${name}"?`)) return;
         list[ei] = { id: list[ei].id, name, savedAt: nowLabel(), data: pdata };
         setPresets(list.slice(0,20)); if($('presetName')) $('presetName').value = '';
-        renderPresetOptions(); alert('Preset salvo com sucesso.'); return;
+        renderPresetOptions(); vacAviso('Preset salvo com sucesso.'); return;
       }
     }
     list.unshift({ id: `preset_${Date.now()}`, name, savedAt: nowLabel(), data: pdata });
     setPresets(list.slice(0,20)); if($('presetName')) $('presetName').value = '';
-    renderPresetOptions(); alert(`Preset "${name}" salvo.`);
+    renderPresetOptions(); vacAviso(`Preset "${name}" salvo.`);
   }
-  function loadPreset(){ const id = $('presetSelect')?.value; const preset = getPresets().find(p => p.id === id); if(!preset){ alert('Selecione um preset para carregar.'); return; } const d = preset.data || {}; PRESET_FORM_FIELDS.forEach(key => { const el = $(key); if(el && d[key] !== undefined){ el.value = d[key]; el.dispatchEvent(new Event('change', {bubbles:true})); } }); persistExtras(); alert(`Preset "${preset.name}" carregado.`); }
+  function loadPreset(){ const id = $('presetSelect')?.value; const preset = getPresets().find(p => p.id === id); if(!preset){ vacAviso('Selecione um preset para carregar.'); return; } const d = preset.data || {}; PRESET_FORM_FIELDS.forEach(key => { const el = $(key); if(el && d[key] !== undefined){ el.value = d[key]; el.dispatchEvent(new Event('change', {bubbles:true})); } }); persistExtras(); vacAviso(`Preset "${preset.name}" carregado.`); }
   function injectPresetPanel(){ const form = $('configForm'); if(!form || $('presetPanel')) return; const panel = document.createElement('div'); panel.id = 'presetPanel'; panel.className = 'operix-mini-panel'; panel.innerHTML = `<div class="operix-panel-title">Presets de equipamento</div><div class="study-actions"><input id="presetName" placeholder="Nome do equipamento / configuração"><button id="btnSavePreset" type="button">Salvar</button></div><div class="load-row"><select id="presetSelect"></select><button id="btnLoadPreset" type="button">⬇ Carregar</button></div>`; form.appendChild(panel); renderPresetOptions(); }
   function loadStudy(){
     const id = $('studyBase')?.value;
     const study = findStudy(id);
-    if(!study){ alert('Selecione um estudo salvo para carregar.'); return; }
+    if(!study){ vacAviso('Selecione um estudo salvo para carregar.'); return; }
     if(!confirm(`Carregar o estudo "${study.name}"?\nA medição atual será substituída.`)) return;
     if(typeof window.loadStudyIntoState === 'function'){
       window.loadStudyIntoState(study);
@@ -408,7 +408,7 @@
       if(id === 'btnSavePreset') savePreset();
       if(id === 'btnLoadPreset') loadPreset();
       if(id === 'btnCopyComparison'){ const txt = ($('compareResult')?.dataset.copyText || '').trim(); if(!txt) return; const done = () => { const b = event.target; if(!b) return; const o = b.textContent; b.textContent = '✓ Copiado'; setTimeout(() => { b.textContent = o; }, 1400); }; if(navigator.clipboard?.writeText){ navigator.clipboard.writeText(txt).then(done).catch(()=>{}); } else { const ta = document.createElement('textarea'); ta.value = txt; ta.style.position='fixed'; ta.style.left='-9999px'; document.body.appendChild(ta); ta.select(); try{ document.execCommand('copy'); done(); }catch(e){} ta.remove(); } return; }
-      if(id === 'btnComparisonPDF'){ const cd = window.getComparisonStudiesData?.(); if(cd) window.generateComparisonPDF?.(cd); else alert('Selecione os estudos para comparar.'); return; }
+      if(id === 'btnComparisonPDF'){ const cd = window.getComparisonStudiesData?.(); if(cd) window.generateComparisonPDF?.(cd); else vacAviso('Selecione os estudos para comparar.'); return; }
       if(id === 'studyBase' || id === 'studyCompare' || id === 'presetSelect') return;
       setTimeout(updateAll, 80);
     });

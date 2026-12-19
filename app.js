@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 // ⚠ Versão: fonte única em app-version.js (carregado antes deste script). Não redefinir aqui.
-const APP_VERSION=window.APP_VERSION||'v5.5.1';
+const APP_VERSION=window.APP_VERSION||'v5.5.2';
 const STORAGE_KEY='operix_crono_maquina_v400';
 const $=id=>document.getElementById(id);
 const state={running:false,startedAt:null,totalElapsedMs:0,mode:'idle',currentCycle:null,lastSegmentStartMs:null,activeDowntime:null,events:[],tickId:null,pendingCycle:null,chartType:'bars',oee:null,oeeConfig:null,sessionStartTs:null,sessionEndTs:null};
@@ -470,7 +470,7 @@ function openOee(){
 function closeOee(){if(els.oeeModal)els.oeeModal.style.display='none'}
 function saveOee(){
   const r=renderOeeCalc();
-  if(!Number.isFinite(r.oee)){alert('Preencha os dados necessários para calcular o OEE antes de salvar.');return}
+  if(!Number.isFinite(r.oee)){vacAviso('Preencha os dados necessários para calcular o OEE antes de salvar.');return}
   state.oee=sanitizeOee({...r,savedAt:Date.now()});
   renderOeeSaved();persist();closeOee();
 }
@@ -813,7 +813,7 @@ function exportToExcel(){
   downloadBlob(csv,'crono-maquina.csv','text/csv;charset=utf-8');
 }
 function downloadBlob(content,name,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),100)}
-function showLibError(){alert('Biblioteca de exportação não carregada. Verifique sua conexão com a internet e recarregue a página.')}
+function showLibError(){vacAviso('Biblioteca de exportação não carregada. Verifique sua conexão com a internet e recarregue a página.')}
 async function shareWhatsApp(){if(typeof window.html2canvas!=='function'){showLibError();return}const restoreBtn=(()=>{const b=els.btnWhatsApp;if(!b)return()=>{};const t=b.textContent;b.disabled=true;b.textContent='⏳ Gerando...';return()=>{b.textContent=t;b.disabled=!(state.events.length>0)}})();const s=stats();const cycCount=cycles().length;const unitLabel=els.timeUnit.value==='3600'?'un/h':'un/min';const data=typeof window.getCronoMachineData==='function'?window.getCronoMachineData():null;const impact=data?.impact||{};const std=data?.standardTime||{};const ex=data?.extras||{};const f=(v,d=1)=>Number.isFinite(Number(v))?Number(v).toFixed(d):'—';const oee=data?.oee||state.oee||null;const oeeLine=oee&&Number.isFinite(Number(oee.oee))?`\nOEE: ${f(Number(oee.oee)*100,1)}% (D ${f(Number(oee.availability)*100,1)}% · P ${f(Number(oee.performance)*100,1)}% · Q ${f(Number(oee.quality)*100,1)}%)${Number.isFinite(Number(oee.mtbfMs))?` · MTBF ${fmtMtMs(Number(oee.mtbfMs))}`:''}${Number.isFinite(Number(oee.mttrMs))?` · MTTR ${fmtMtMs(Number(oee.mttrMs))}`:''}`:'';const text=`Resumo Executivo — Cronoanálise Máquina\n\nEquipamento: ${(els.equipName.value||'').trim()||'-'}\nLinha/Turno/Produto: ${ex.lineName||'-'} / ${ex.shiftName||'-'} / ${ex.productName||'-'}\nCiclos: ${cycCount}\nCiclo médio: ${fmtS(s.av)}\nCapacidade: ${s.cap.toFixed(1)} ${unitLabel}\nEstabilidade: ${s.stab.toFixed(1)}%\nGap: ${impact.target?`${f(impact.gap,1)} (${f(impact.gapPct,1)}%) ${unitLabel}`:'—'}\n${impact.target&&(impact.gap||0)>=0?`Ganho/h: ${f(impact.gainPerHour||0,0)} un/h\nGanho/turno: ${f(impact.gainPerShift||0,0)} un`:`Perda/h: ${impact.target?`${f(impact.lossPerHour||0,0)} un/h`:'—'}\nPerda/turno: ${impact.target?`${f(impact.lossPerShift||0,0)} un`:'—'}`}\nTempo padrão: ${std.standardSec?fmtS(std.standardSec):'—'}${oeeLine}${data?.energy?.configured&&Number.isFinite(data.energy.whPerPiece)?`\nEnergia: ${f(data.energy.whPerPiece,2)} Wh/peça · ${f(data.energy.kwhPerShift,1)} kWh/turno${data.energy.oee?` · perda OEE ${f(data.energy.oee.lossKwhPerShift,1)} kWh/turno`:''}`:''}`;renderPrint();try{const canvas=await html2canvas($('exportContainer'),{scale:2,backgroundColor:'#ffffff',onclone:function(doc){doc.documentElement.removeAttribute('data-theme');doc.body.classList.add('export-mode')}});const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const file=new File([blob],'crono.png',{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Crono Máquina',text})}else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='crono-maquina.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),100);window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank','noopener,noreferrer')}}catch(e){if(e.name!=='AbortError')console.error('Erro WhatsApp:',e)}finally{restoreBtn()}}
 function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({state:{running:state.running,startedAt:state.startedAt,totalElapsedMs:state.totalElapsedMs,mode:state.mode,currentCycle:state.currentCycle,activeDowntime:state.activeDowntime,events:state.events,chartType:state.chartType,oee:state.oee,oeeConfig:state.oeeConfig,sessionStartTs:state.sessionStartTs,sessionEndTs:state.sessionEndTs},form:{equipName:els.equipName.value,analystName:els.analystName.value,analysisMode:els.analysisMode.value,units:els.units.value,defaultLapQty:els.defaultLapQty.value,timeUnit:els.timeUnit.value,takt:els.takt.value,target:els.target.value,lapQtyMode:els.lapQtyMode.value}}))}catch(e){console.warn('[Crono] Falha ao salvar dados locais:',e)}}
 function load(){
@@ -849,6 +849,26 @@ function load(){
     }
   }catch(e){preservarBaseIlegivel(raw,e)}
 }
+// Aviso na tela no lugar de alert(): não bloqueia o app, tem botão de 44 px e some sozinho.
+function vacAviso(msg){
+  let box=document.getElementById('vacAvisoBox');
+  if(!box){
+    box=document.createElement('div');box.id='vacAvisoBox';
+    box.setAttribute('role','alert');box.setAttribute('aria-live','assertive');
+    box.style.cssText='position:fixed;top:8px;left:8px;right:8px;z-index:10000;display:flex;flex-direction:column;gap:8px;pointer-events:none';
+    document.body.appendChild(box);
+  }
+  const item=document.createElement('div');
+  item.style.cssText='pointer-events:auto;display:flex;align-items:center;gap:12px;background:#fff3cd;color:#3d2800;border:2px solid #d98e04;border-radius:8px;padding:8px 8px 8px 16px;font-size:14px;line-height:1.4;box-shadow:0 4px 16px rgba(0,0,0,.3);white-space:pre-line';
+  const t=document.createElement('span');t.style.flex='1';t.textContent=String(msg==null?'':msg);
+  const x=document.createElement('button');x.type='button';x.textContent='OK';x.setAttribute('aria-label','Fechar aviso');
+  x.style.cssText='min-width:56px;min-height:44px;background:#8a5a00;color:#fff;border:0;border-radius:8px;font-weight:700;cursor:pointer';
+  let timer=null;const fechar=()=>{clearTimeout(timer);item.remove()};
+  x.addEventListener('click',fechar);
+  item.append(t,x);box.appendChild(item);
+  timer=setTimeout(fechar,10000);
+}
+window.vacAviso=vacAviso; // os outros scripts (conveyor, relatórios, estudos) usam o mesmo aviso
 // Base ilegível não é base vazia: guarda cópia, avisa e permite baixar. Só então libera a chave.
 function preservarBaseIlegivel(raw,err){
   console.error('Base local ilegível:',err);
