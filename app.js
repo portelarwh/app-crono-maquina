@@ -1,7 +1,7 @@
 'use strict';
 (()=>{
 // ⚠ Versão: fonte única em app-version.js (carregado antes deste script). Não redefinir aqui.
-const APP_VERSION=window.APP_VERSION||'v5.5.0';
+const APP_VERSION=window.APP_VERSION||'v5.5.1';
 const STORAGE_KEY='operix_crono_maquina_v400';
 const $=id=>document.getElementById(id);
 const state={running:false,startedAt:null,totalElapsedMs:0,mode:'idle',currentCycle:null,lastSegmentStartMs:null,activeDowntime:null,events:[],tickId:null,pendingCycle:null,chartType:'bars',oee:null,oeeConfig:null,sessionStartTs:null,sessionEndTs:null};
@@ -519,7 +519,23 @@ function renderEventTimeline(){
   requestAnimationFrame(()=>{if(wasAtEnd)cont.scrollLeft=cont.scrollWidth;else cont.scrollLeft=prevL});
 }
 function renderMode(){const interval=els.analysisMode.value==='interval';els.defaultLapQtyGroup.style.display=interval?'':'none';els.lapQtyModeGroup.style.display=interval?'':'none';els.lapObs.style.display=state.running?'block':'none';const causeSectionWrap=document.getElementById('causeSectionWrap');if(causeSectionWrap)causeSectionWrap.style.display=state.running?'':'none';if(els.lapCauseGrid)els.lapCauseGrid.style.display=state.running?'':'none';if(els.downtimeIndicator)els.downtimeIndicator.style.display=state.mode==='downtime_active'?'flex':'none';els.lblLastCycleTitle.textContent=interval?'ÚLTIMO INTERVALO':'ÚLTIMO CICLO';els.lblAvgCycleTitle.textContent=interval?'MÉDIA INTERVALO':'CICLO MÉDIO';const ph=els.timeUnit.value==='3600';els.lblTargetText.textContent=ph?'Meta (un/h)':'Meta (un/min)';els.lblCapTitle.textContent=ph?'CAPACIDADE (un/h)':'CAPACIDADE (un/min)'}
-function renderStats(){const s=stats(),cyc=cycles(),last=cyc.at(-1);els.valSamples.textContent=cyc.length;els.valHourlyCap.textContent=s.cap?s.cap.toFixed(1):'0';els.valLastCycle.textContent=last?fmtS((last.productiveMs||last.durationMs||0)/1000):'0.00s';els.valAvgCycle.textContent=fmtS(s.av);if(els.valMedian)els.valMedian.textContent=fmtS(s.med);els.valMinCycle.textContent=fmtS(s.min);els.valMaxCycle.textContent=fmtS(s.max);els.valStdDev.textContent=fmtS(s.dev);els.valEstabilidade.textContent=`${s.stab.toFixed(1)}%`;els.valEfficiency.textContent=s.eff===null?'--':`${s.eff.toFixed(1)}%`}
+function renderStats(){
+  const s=stats(),cyc=cycles(),last=cyc.at(-1),N=cyc.length,D='—';
+  els.valSamples.textContent=N;
+  els.valHourlyCap.textContent=(N&&s.sec.some(v=>v>0))?s.cap.toFixed(1):D; // zero medido (intervalo sem peças) é resultado; só falta de observação vira —
+  els.valLastCycle.textContent=last?fmtS((last.productiveMs||last.durationMs||0)/1000):D;
+  els.valAvgCycle.textContent=N?fmtS(s.av):D;
+  if(els.valMedian)els.valMedian.textContent=N?fmtS(s.med):D;
+  els.valMinCycle.textContent=N?fmtS(s.min):D;
+  els.valMaxCycle.textContent=N?fmtS(s.max):D;
+  // Desvio e estabilidade precisam de pelo menos 2 ciclos: com 0 ou 1 não há dispersão para medir.
+  els.valStdDev.textContent=N>1?fmtS(s.dev):D;
+  els.valEstabilidade.textContent=N>1?`${s.stab.toFixed(1)}%`:D;
+  els.valEfficiency.textContent=s.eff===null?'--':`${s.eff.toFixed(1)}%`;
+  // Sem dado não há "melhor" nem "pior": tira a cor verde/vermelha do mínimo e do máximo.
+  els.valMinCycle.classList.toggle('text-green',N>0);
+  els.valMaxCycle.classList.toggle('text-red',N>0);
+}
 function renderControls(){
   const has=state.events.length>0;
   const sensorOn=!!document.getElementById('btnSensor')?.classList.contains('sensor-active');
@@ -574,7 +590,7 @@ function renderHistory(){
 function renderCharts(){
   const s=stats(),sec=s.sec,takt=n(els.takt,0),cyc=cycles();
   const cont=els.chartContainer;
-  if(!sec.length){if(cont)cont.innerHTML='';els.histogramContainer.innerHTML='';return}
+  if(!sec.length){const vazio='<div class="chart-empty" role="status">Sem ciclos ainda. Registre o primeiro para ver o gráfico.</div>';if(cont)cont.innerHTML=vazio;els.histogramContainer.innerHTML=vazio;return}
   const arrMaxVal=arrMax(sec);
   const taktCapped=takt>0?Math.min(takt,arrMaxVal*1.5):0;
   const max=Math.max(arrMaxVal,taktCapped)*1.15||1;
@@ -799,10 +815,12 @@ function exportToExcel(){
 function downloadBlob(content,name,type){const blob=new Blob([content],{type});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),100)}
 function showLibError(){alert('Biblioteca de exportação não carregada. Verifique sua conexão com a internet e recarregue a página.')}
 async function shareWhatsApp(){if(typeof window.html2canvas!=='function'){showLibError();return}const restoreBtn=(()=>{const b=els.btnWhatsApp;if(!b)return()=>{};const t=b.textContent;b.disabled=true;b.textContent='⏳ Gerando...';return()=>{b.textContent=t;b.disabled=!(state.events.length>0)}})();const s=stats();const cycCount=cycles().length;const unitLabel=els.timeUnit.value==='3600'?'un/h':'un/min';const data=typeof window.getCronoMachineData==='function'?window.getCronoMachineData():null;const impact=data?.impact||{};const std=data?.standardTime||{};const ex=data?.extras||{};const f=(v,d=1)=>Number.isFinite(Number(v))?Number(v).toFixed(d):'—';const oee=data?.oee||state.oee||null;const oeeLine=oee&&Number.isFinite(Number(oee.oee))?`\nOEE: ${f(Number(oee.oee)*100,1)}% (D ${f(Number(oee.availability)*100,1)}% · P ${f(Number(oee.performance)*100,1)}% · Q ${f(Number(oee.quality)*100,1)}%)${Number.isFinite(Number(oee.mtbfMs))?` · MTBF ${fmtMtMs(Number(oee.mtbfMs))}`:''}${Number.isFinite(Number(oee.mttrMs))?` · MTTR ${fmtMtMs(Number(oee.mttrMs))}`:''}`:'';const text=`Resumo Executivo — Cronoanálise Máquina\n\nEquipamento: ${(els.equipName.value||'').trim()||'-'}\nLinha/Turno/Produto: ${ex.lineName||'-'} / ${ex.shiftName||'-'} / ${ex.productName||'-'}\nCiclos: ${cycCount}\nCiclo médio: ${fmtS(s.av)}\nCapacidade: ${s.cap.toFixed(1)} ${unitLabel}\nEstabilidade: ${s.stab.toFixed(1)}%\nGap: ${impact.target?`${f(impact.gap,1)} (${f(impact.gapPct,1)}%) ${unitLabel}`:'—'}\n${impact.target&&(impact.gap||0)>=0?`Ganho/h: ${f(impact.gainPerHour||0,0)} un/h\nGanho/turno: ${f(impact.gainPerShift||0,0)} un`:`Perda/h: ${impact.target?`${f(impact.lossPerHour||0,0)} un/h`:'—'}\nPerda/turno: ${impact.target?`${f(impact.lossPerShift||0,0)} un`:'—'}`}\nTempo padrão: ${std.standardSec?fmtS(std.standardSec):'—'}${oeeLine}${data?.energy?.configured&&Number.isFinite(data.energy.whPerPiece)?`\nEnergia: ${f(data.energy.whPerPiece,2)} Wh/peça · ${f(data.energy.kwhPerShift,1)} kWh/turno${data.energy.oee?` · perda OEE ${f(data.energy.oee.lossKwhPerShift,1)} kWh/turno`:''}`:''}`;renderPrint();try{const canvas=await html2canvas($('exportContainer'),{scale:2,backgroundColor:'#ffffff',onclone:function(doc){doc.documentElement.removeAttribute('data-theme');doc.body.classList.add('export-mode')}});const blob=await new Promise(r=>canvas.toBlob(r,'image/png'));const file=new File([blob],'crono.png',{type:'image/png'});if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Crono Máquina',text})}else{const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='crono-maquina.png';document.body.appendChild(a);a.click();document.body.removeChild(a);setTimeout(()=>URL.revokeObjectURL(url),100);window.open(`https://wa.me/?text=${encodeURIComponent(text)}`,'_blank','noopener,noreferrer')}}catch(e){if(e.name!=='AbortError')console.error('Erro WhatsApp:',e)}finally{restoreBtn()}}
-function persist(){try{localStorage.setItem(STORAGE_KEY,JSON.stringify({state:{running:state.running,startedAt:state.startedAt,totalElapsedMs:state.totalElapsedMs,mode:state.mode,currentCycle:state.currentCycle,activeDowntime:state.activeDowntime,events:state.events,chartType:state.chartType,oee:state.oee,oeeConfig:state.oeeConfig,sessionStartTs:state.sessionStartTs,sessionEndTs:state.sessionEndTs},form:{equipName:els.equipName.value,analystName:els.analystName.value,analysisMode:els.analysisMode.value,units:els.units.value,defaultLapQty:els.defaultLapQty.value,timeUnit:els.timeUnit.value,takt:els.takt.value,target:els.target.value,lapQtyMode:els.lapQtyMode.value}}))}catch(e){console.warn('[Crono] Falha ao salvar dados locais:',e)}}
+let persistBloqueado=false; // base ilegível sem cópia de segurança: não grava por cima até o usuário decidir
+function persist(){if(persistBloqueado)return;try{localStorage.setItem(STORAGE_KEY,JSON.stringify({state:{running:state.running,startedAt:state.startedAt,totalElapsedMs:state.totalElapsedMs,mode:state.mode,currentCycle:state.currentCycle,activeDowntime:state.activeDowntime,events:state.events,chartType:state.chartType,oee:state.oee,oeeConfig:state.oeeConfig,sessionStartTs:state.sessionStartTs,sessionEndTs:state.sessionEndTs},form:{equipName:els.equipName.value,analystName:els.analystName.value,analysisMode:els.analysisMode.value,units:els.units.value,defaultLapQty:els.defaultLapQty.value,timeUnit:els.timeUnit.value,takt:els.takt.value,target:els.target.value,lapQtyMode:els.lapQtyMode.value}}))}catch(e){console.warn('[Crono] Falha ao salvar dados locais:',e)}}
 function load(){
+  let raw=null;
   try{
-    const raw=localStorage.getItem(STORAGE_KEY);
+    raw=localStorage.getItem(STORAGE_KEY);
     if(!raw)return;
     const data=JSON.parse(raw);
     if(data&&typeof data==='object'&&data.form&&typeof data.form==='object')Object.entries(data.form).forEach(([k,v])=>{if(els[k]&&(typeof v==='string'||typeof v==='number'))els[k].value=String(v).slice(0,200)});
@@ -830,7 +848,39 @@ function load(){
         state.oeeConfig={failureCauses:fc||[...OEE_DEFAULT_CFG.failureCauses],plannedDowntimeCauses:pc||[...OEE_DEFAULT_CFG.plannedDowntimeCauses]};
       }
     }
-  }catch(e){localStorage.removeItem(STORAGE_KEY)}
+  }catch(e){preservarBaseIlegivel(raw,e)}
+}
+// Base ilegível não é base vazia: guarda cópia, avisa e permite baixar. Só então libera a chave.
+function preservarBaseIlegivel(raw,err){
+  console.error('Base local ilegível:',err);
+  if(typeof raw!=='string'||!raw)return;
+  let copiada=false;
+  try{localStorage.setItem(STORAGE_KEY+'.corrompida',raw);copiada=true}catch(e){}
+  if(copiada){try{localStorage.removeItem(STORAGE_KEY)}catch(e){}}
+  else persistBloqueado=true;
+  const box=document.createElement('div');
+  box.setAttribute('role','alert');
+  box.style.cssText='position:sticky;top:0;z-index:9999;background:#fff3cd;color:#5c3b00;border-bottom:2px solid #d98e04;padding:12px 16px;font-size:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap';
+  const msg=document.createElement('span');
+  msg.textContent=copiada
+    ?'Os dados salvos neste aparelho não puderam ser lidos. Guardei uma cópia e o app abriu vazio. Baixe a cópia antes de continuar.'
+    :'Os dados salvos neste aparelho não puderam ser lidos e não foi possível guardar cópia. Nada será gravado até você baixar o arquivo ou descartar os dados.';
+  const baixar=document.createElement('button');
+  baixar.type='button';baixar.textContent='Baixar cópia';
+  baixar.style.cssText='min-height:44px;padding:0 16px;font-weight:700;cursor:pointer;background:#8a5a00;color:#fff;border:0;border-radius:8px;opacity:1';
+  baixar.addEventListener('click',()=>{
+    const url=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
+    const a=document.createElement('a');a.href=url;a.download='crono-maquina-base-corrompida.json';
+    document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  const fechar=document.createElement('button');
+  fechar.type='button';fechar.textContent=copiada?'Fechar':'Descartar dados';
+  fechar.style.cssText='min-height:44px;padding:0 16px;cursor:pointer;background:#fff;color:#5c3b00;border:1px solid #8a5a00;border-radius:8px;opacity:1';
+  fechar.addEventListener('click',()=>{persistBloqueado=false;box.remove()});
+  // Sem cópia guardada, o app não grava até o arquivo ser baixado ou o descarte ser pedido de forma explícita.
+  baixar.addEventListener('click',()=>{persistBloqueado=false});
+  box.append(msg,baixar,fechar);
+  document.body.insertBefore(box,document.body.firstChild);
 }
 function handleExportWithModal(type){const active=window.hasActiveComparison?.();const doExport=()=>{if(type==='pdf')window.generateRealPDF?.();else if(type==='png')window.generatePNG?.();else shareWhatsApp();};const doComp=()=>{const cd=window.getComparisonStudiesData?.();if(cd)window.generateComparisonPDF?.(cd);else doExport();};if(active&&window.showExportChoiceModal){window.showExportChoiceModal(doExport,doComp);}else{doExport();}}
 const ACTIONS={start:startTimer,sensorStart:startTimer,stop:stopTimer,reset:resetTimer,normal:recordNormal,downtime:recordDowntime,setChartType:setChartType,exportCsv:exportToExcel,exportPng:()=>handleExportWithModal('png'),exportPdf:()=>handleExportWithModal('pdf'),shareWhatsapp:()=>handleExportWithModal('wa'),openGuide:openGuide,closeGuide:closeGuide,openOee:openOee,closeOee:closeOee,saveOee:saveOee,clearOee:clearOee,info:t=>showInfo(t.dataset.info),closeInfo:closeInfo,closeQty:t=>closeQtyModal(t.dataset.confirm==='true'),closeConfirm:t=>closeConfirmModal(t.dataset.confirm==='true'),deleteEvent:t=>deleteEvent(t.dataset.eventId),clearLaps:clearLaps,deleteShortCycles:deleteShortCycles,exportExtract:()=>window.exportExtractPDF?.(),toggleSelect:(t,e)=>{if(e&&e.target&&e.target.closest('input,button'))return;toggleSelect(t.dataset.eventId)},deleteSelected:deleteSelected};
