@@ -2117,8 +2117,8 @@ body.export-mode #splashScreen { display: none !important; }
 .btn-toggle-causes::after { content: ''; position: absolute; inset: -14px 0 0 0; }
 .app-version::after { content: ''; position: absolute; inset: -8px -6px; }
 .info-icon.info-inline { position: relative !important; }
-button:not(.info-icon):not(.app-version):not(.btn-toggle-causes) { min-height: var(--alvo-min); }
+button:where(:not(.info-icon, .app-version, .btn-toggle-causes)) { min-height: var(--alvo-min); }
 .btn-delete { min-width: var(--alvo-min); }
-select, input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=hidden]) { min-height: var(--alvo-min); }
+:where(select, input:not([type=checkbox], [type=radio], [type=range], [type=file], [type=hidden])) { min-height: var(--alvo-min); }
 .info-icon { --info-font: .75rem; }
 .result-box .result-title { padding-inline: 12px; }
